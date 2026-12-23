@@ -7,5 +7,5 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Paper-coming%20soon-8A939D?style=for-the-badge&labelColor=161A1F" alt="Paper: coming soon">
   &nbsp;
-  <a href="https://alamgirakash2000.github.io/ForeSite-page/"><img src="https://img.shields.io/badge/Website-project%20page-FFC61A?style=for-the-badge&labelColor=161A1F" alt="Website: project page"></a>
+  <a href="https://foresite2027.github.io/"><img src="https://img.shields.io/badge/Website-project%20page-FFC61A?style=for-the-badge&labelColor=161A1F" alt="Website: project page"></a>
 </p>
