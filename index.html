@@ -97,19 +97,19 @@
   <div class="wrap abstract">
     <div>
       <div class="sec-head"><h2>Abstract</h2></div>
-      <p>On construction sites, a humanoid carrying materials may need to duck beneath an obstruction, wait for a
-        worker, or adjust its movement around equipment. We present ForeSite, a predictive planner that selects
-        walking speed and body posture from predicted hazard motion and postures measured during loaded walking. We
-        evaluate it in simulation on a Unitree G1 carrying a 4.1&nbsp;kg box. The robot clears 354 of 360 fixed-hazard
-        passes by squatting, bending and twisting.</p>
-      <p>Across 120 encounters involving a crane load, a worker carrying a pipe, and an excavator arm with known motion,
-        ForeSite records 4 hits, against 17 for stop-and-wait and 83 without avoidance. With motion estimated from noisy
-        or late positions, it records 9 to 24 hits in 60 encounters, against 16 to 32 for stop-and-wait and 42 without
-        avoidance. It falls in 8 of 240 runs, against 2 without avoidance. In contact simulations, hits end in harm in 5
-        of 160 runs, compared with 15 for stop-and-wait and 69 without avoidance. Waiting outside hazard zones avoids
-        the three moving hazards but takes longer.</p>
-      <p>We also introduce a full-scale simulated testbed with a 44&nbsp;m route and 15 hazards. The testbed, code, and
-        evaluations are available on <a href="https://github.com/alamgirakash2000/ForeSite">GitHub</a>.</p>
+      <p>Humanoid robots suit spaces that are built for people, but on construction sites they share the walkway with
+        hazards that can strike them. How a humanoid carrying materials should respond to these hazards remains open.
+        We present ForeSite, a predictive planner that selects walking speed and body posture from predicted hazard
+        motion and postures measured during loaded walking. We evaluate it on a Unitree G1 carrying a 4.1&nbsp;kg box
+        in a full-scale simulated testbed with 15 hazards.</p>
+      <p>Across 120 encounters involving a crane load, a worker carrying a pipe, and an excavator arm with known
+        motion, ForeSite records 4 hits, against 17 for stop-and-wait and 83 without avoidance. With motion estimated
+        from noisy or late positions, it records 9 to 24 hits in 60 encounters, against 16 to 32 for stop-and-wait and
+        42 without avoidance. It falls in 8 of 240 runs, against 2 without avoidance. In contact simulations, hits end
+        in harm in 5 of 160 runs, compared with 15 for stop-and-wait and 69 without avoidance. Waiting outside hazard
+        zones avoids the three moving hazards but takes longer, so ForeSite is most relevant where such zones
+        are missing.</p>
+      <p>The testbed, code, and evaluations are available on <a href="https://github.com/alamgirakash2000/ForeSite">GitHub</a>.</p>
     </div>
     <aside class="headline-bars" aria-labelledby="hb-title">
       <h3 id="hb-title">Hits in 120 encounters</h3>
