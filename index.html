@@ -14,7 +14,7 @@
 <link rel="preload" href="fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Raise the number after ?v= on both lines whenever css/site.css or js/site.js changes, so browsers do not mix old and new files. -->
-<link rel="stylesheet" href="css/site.css?v=4">
+<link rel="stylesheet" href="css/site.css?v=7">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
 </head>
 <body>
@@ -40,13 +40,16 @@
   <video class="hero-video" muted loop playsinline preload="none" poster="media/poster/hero_site.jpg" aria-hidden="true"></video>
   <div class="hero-inner">
     <h1>Fore<span>Site</span></h1>
-    <p class="subtitle">Adaptive whole-body struck-by hazard avoidance for humanoid material transport on construction sites</p>
+    <p class="subtitle">Adaptive whole-body <span>struck-by</span> hazard avoidance for humanoid material transport on construction sites</p>
     <div class="authors">
       <div><b>Alamgir Hossain</b><span>University of California, Riverside</span></div>
-      <div><b>Weizi Li</b><span>University of California, Riverside</span></div>
-      <div><b>Jindong Tan</b><span>University of Tennessee, Knoxville</span></div>
-      <div><b>Shuai Li</b><span>University of Florida</span></div>
+      <div><b><a href="https://profiles.ucr.edu/app/home/profile/weizil">Weizi Li</a></b><span>University of California, Riverside</span></div>
+      <div><b><a href="https://tickle.utk.edu/bme/faculty/jindong-tan/">Jindong Tan</a></b><span>University of Tennessee, Knoxville</span></div>
+      <div><b><a href="https://essie.ufl.edu/cce/faculty/name/shuai-li/">Shuai Li</a></b><span>University of Florida</span></div>
     </div>
+    <!-- Acceptance line. It stays hidden until the journal accepts the paper.
+         On that day, delete the word hidden in the next line. Nothing else has to change. -->
+    <p class="accepted" hidden><span>Accepted in <cite>Journal of Intelligent Construction</cite></span></p>
     <div class="cta">
       <!-- When the paper is public, turn its span into a link:
            <a class="btn btn-hivis" href="https://...">Paper</a>  and remove the <small> tag. -->
@@ -94,17 +97,19 @@
   <div class="wrap abstract">
     <div>
       <div class="sec-head"><h2>Abstract</h2></div>
-      <p>On construction sites, a humanoid carrying materials may need to duck beneath an obstruction, wait for a worker,
-        or adjust its movement around equipment. ForeSite adds a planner to a perceptive walking policy to select walking
-        speed and body posture using postures tested during loaded walking. We evaluate a Unitree G1 robot carrying a
-        4.1 kg box in simulation with known hazard trajectories.</p>
-      <p>Across 120 encounters involving a crane load, a worker carrying a pipe, and an excavator arm, ForeSite records
-        4 hits, compared with 17 for stop-and-wait and 83 without avoidance. However, it falls in 5 of 200 runs, compared
-        with 1 without avoidance. In separate contact simulations, harmful outcomes occur in 3 of 80 runs, compared with
-        9 for stop-and-wait and 31 without avoidance. Waiting outside hazard zones prevents hits but increases travel
-        time.</p>
-      <p>We also introduce a full-scale simulated construction-site testbed with 15 hazards for evaluating humanoid
-        material transport.</p>
+      <p>On construction sites, a humanoid carrying materials may need to duck beneath an obstruction, wait for a
+        worker, or adjust its movement around equipment. We present ForeSite, a predictive planner that selects
+        walking speed and body posture from predicted hazard motion and postures measured during loaded walking. We
+        evaluate it in simulation on a Unitree G1 carrying a 4.1&nbsp;kg box. The robot clears 354 of 360 fixed-hazard
+        passes by squatting, bending and twisting.</p>
+      <p>Across 120 encounters involving a crane load, a worker carrying a pipe, and an excavator arm with known motion,
+        ForeSite records 4 hits, against 17 for stop-and-wait and 83 without avoidance. With motion estimated from noisy
+        or late positions, it records 9 to 24 hits in 60 encounters, against 16 to 32 for stop-and-wait and 42 without
+        avoidance. It falls in 8 of 240 runs, against 2 without avoidance. In contact simulations, hits end in harm in 5
+        of 160 runs, compared with 15 for stop-and-wait and 69 without avoidance. Waiting outside hazard zones avoids
+        the three moving hazards but takes longer.</p>
+      <p>We also introduce a full-scale simulated testbed with a 44&nbsp;m route and 15 hazards. The testbed, code, and
+        evaluations are available on <a href="https://github.com/alamgirakash2000/ForeSite">GitHub</a>.</p>
     </div>
     <aside class="headline-bars" aria-labelledby="hb-title">
       <h3 id="hb-title">Hits in 120 encounters</h3>
@@ -191,7 +196,7 @@
           <li><b>44 m</b>route from the site gate to the staging area</li>
           <li><b>15</b>struck-by hazards, 11 fixed and 4 moving</li>
           <li><b>6</b>surfaces: dirt, concrete, ramp, stair, wet slab, debris</li>
-          <li><b>5,282</b>logged runs behind the tables of the paper</li>
+          <li><b>5,862</b>logged runs behind the tables of the paper</li>
         </ul>
       </div>
       <figure class="clip"><div class="frame"><video muted loop playsinline preload="none" poster="media/poster/site_drone_out.jpg" data-auto><source src="media/video/site_drone_out.webm" type="video/webm"></video><span class="seed">seed 13</span></div>
@@ -332,12 +337,13 @@ python -m foresite --headless --seed 3 --randomize</pre>
   <div class="wrap">
     <div class="sec-head">
       <h2>Results</h2>
-      <p class="lede">Simulation only. A Unitree G1 with a 4.1 kg box, 20 runs per mode and hazard, and hazard motion known to the planner.</p>
+      <p class="lede">Simulation only. A Unitree G1 with a 4.1 kg box. Seeds 0 to 19 were also used while ForeSite was
+        developed. Seeds 20 to 39 are held out: they had no part in it.</p>
     </div>
     <div class="results-grid">
       <div class="card">
         <h3>Runs with a hit, by hazard</h3>
-        <p>All four moving hazards, seeds 0 to 19, 80 runs per mode.</p>
+        <p>All four moving hazards with known motion, seeds 0 to 19, 80 runs per mode.</p>
         <div class="bars" data-max="80">
           <div class="bar"><span>No avoidance</span><div class="track"><i class="fill c-crane" data-v="17"></i><i class="fill c-worker" data-v="20"></i><i class="fill c-arm" data-v="5"></i><i class="fill c-falling" data-v="14"></i></div><output>56</output></div>
           <div class="bar"><span>Filter only</span><div class="track"><i class="fill c-crane" data-v="12"></i><i class="fill c-worker" data-v="20"></i><i class="fill c-arm" data-v="1"></i><i class="fill c-falling" data-v="11"></i></div><output>44</output></div>
@@ -347,35 +353,59 @@ python -m foresite --headless --seed 3 --randomize</pre>
           <div class="bar is-foresite"><span>ForeSite</span><div class="track"><i class="fill c-crane" data-v="2"></i><i class="fill c-worker" data-v="0"></i><i class="fill c-arm" data-v="0"></i><i class="fill c-falling" data-v="11"></i></div><output>13</output></div>
         </div>
         <div class="legend"><span><i style="background:#F26B21"></i>Crane load</span><span><i style="background:#F6A04D"></i>Worker</span><span><i style="background:#B5551B"></i>Excavator arm</span><span><i style="background:#7D8894"></i>Falling object</span></div>
+        <p style="margin:18px 0 0">The held-out seeds repeat the result. In 80 runs each, 57 have a hit without avoidance, 25 with stop and wait and 15 with ForeSite.</p>
       </div>
       <div class="card">
         <h3>Runs that end in harm</h3>
-        <p>With physical contact: a stumble, a dropped box or a fall. 80 runs per mode.</p>
-        <div class="bars" data-max="80">
-          <div class="bar"><span>No avoidance</span><div class="track"><i class="fill" data-v="31"></i></div><output>31</output></div>
-          <div class="bar"><span>Stop and wait</span><div class="track"><i class="fill" data-v="9"></i></div><output>9</output></div>
-          <div class="bar is-foresite"><span>ForeSite</span><div class="track"><i class="fill" data-v="3"></i></div><output>3</output></div>
+        <p>With physical contact: a stumble, a dropped box or a fall. Both seed sets, 160 runs per mode.</p>
+        <div class="bars" data-max="160">
+          <div class="bar"><span>No avoidance</span><div class="track"><i class="fill" data-v="69"></i></div><output>69</output></div>
+          <div class="bar"><span>Stop and wait</span><div class="track"><i class="fill" data-v="15"></i></div><output>15</output></div>
+          <div class="bar is-foresite"><span>ForeSite</span><div class="track"><i class="fill" data-v="5"></i></div><output>5</output></div>
         </div>
-        <p style="margin:18px 0 0">Risk score, the mean severity per run: 1.25 without avoidance, 0.44 for stop and wait, 0.20 for ForeSite.</p>
+        <p style="margin:18px 0 0">All five harmful ForeSite runs come from the falling object. The crane load, the worker and the arm
+          cause no harm with ForeSite in 120 runs, against 8 runs with stop and wait and 64 without avoidance.</p>
+      </div>
+      <div class="card wide">
+        <h3>When the robot has to estimate the motion</h3>
+        <p>Runs with a hit by the crane load, the worker or the excavator arm, out of 60 per cell, seeds 0 to 19. Without
+          avoidance, 42 of 60 runs have a hit.</p>
+        <div class="table-scroll">
+          <table class="rt">
+            <thead><tr><th>Mode</th><th>Motion known</th><th>Estimated, no noise</th><th>3 cm noise</th><th>6 cm noise</th><th>10 cm noise</th><th>0.5 s late</th><th>1.0 s late</th></tr></thead>
+            <tbody>
+              <tr><td>Stop and wait</td><td>8</td><td>16</td><td>16</td><td>19</td><td>32</td><td>23</td><td>28</td></tr>
+              <tr class="is-foresite"><td>ForeSite</td><td>2</td><td>9</td><td>10</td><td>15</td><td>24</td><td>19</td><td>21</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
       <div class="card wide">
         <h3>The full 44 m route</h3>
-        <p>All 15 hazards in one trip, 20 trips per mode.</p>
+        <p>All 15 hazards in one trip, 20 trips per mode and seed set. Trip and standing times are means over the delivered trips.</p>
         <div class="table-scroll">
           <table class="rt">
             <thead><tr><th>Mode</th><th>Delivered</th><th>Trip (s)</th><th>Standing (s)</th><th>Fixed hits per trip</th><th>Moving hits per trip</th></tr></thead>
             <tbody>
+              <tr class="group"><th colspan="6" scope="rowgroup">Seeds 0 to 19</th></tr>
               <tr><td>No avoidance</td><td>20 of 20</td><td>126</td><td>0</td><td>10.80</td><td>3.00</td></tr>
               <tr><td>Stop and wait</td><td>20 of 20</td><td>168</td><td>41</td><td>10.85</td><td>1.70</td></tr>
+              <tr><td>Stop and wait, posture moves</td><td>20 of 20</td><td>178</td><td>41</td><td>0.00</td><td>1.65</td></tr>
               <tr><td>Zone wait, posture moves, drop zone</td><td>17 of 20</td><td>162</td><td>25</td><td>0.05</td><td>0.05</td></tr>
               <tr class="is-foresite"><td>ForeSite</td><td>19 of 20</td><td>152</td><td>5</td><td>0.40</td><td>0.90</td></tr>
+              <tr class="group"><th colspan="6" scope="rowgroup">Held-out seeds 20 to 39</th></tr>
+              <tr><td>No avoidance</td><td>19 of 20</td><td>126</td><td>0</td><td>10.55</td><td>2.95</td></tr>
+              <tr><td>Stop and wait</td><td>18 of 20</td><td>170</td><td>43</td><td>10.60</td><td>1.70</td></tr>
+              <tr><td>Stop and wait, posture moves</td><td>15 of 20</td><td>177</td><td>42</td><td>0.35</td><td>1.55</td></tr>
+              <tr><td>Zone wait, posture moves, drop zone</td><td>17 of 20</td><td>161</td><td>25</td><td>0.30</td><td>0.00</td></tr>
+              <tr class="is-foresite"><td>ForeSite</td><td>17 of 20</td><td>156</td><td>4</td><td>0.30</td><td>0.75</td></tr>
             </tbody>
           </table>
         </div>
         <div class="honest">
           <div><b>Falling objects need drop zones</b>An object that falls 4 m lands in 0.9 s. No response of the robot avoids it, and it causes most of the hits that remain.</div>
           <div><b>Site zones are as safe, but slower</b>A robot that waits outside the zones a site closes to people is not hit by the crane load, the worker or the arm in 60 runs. It takes about 4 s longer per run.</div>
-          <div><b>ForeSite falls more often</b>It falls in 5 of 200 runs, against 1 without avoidance. Deep postures on wet or loose ground are the cause.</div>
+          <div><b>ForeSite falls more often</b>It falls in 8 of 240 runs, against 2 without avoidance. Posture moves cost balance, most of all on the wet slab.</div>
         </div>
       </div>
     </div>
@@ -419,6 +449,6 @@ python -m foresite --headless --seed 3 --randomize</pre>
   </div>
 </footer>
 
-<script type="module" src="js/site.js?v=4"></script>
+<script type="module" src="js/site.js?v=5"></script>
 </body>
 </html>
